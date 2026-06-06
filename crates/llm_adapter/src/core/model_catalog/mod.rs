@@ -1,4 +1,5 @@
 mod anthropic;
+mod deepseek;
 mod gemini;
 mod helpers;
 mod openai;
@@ -6,6 +7,7 @@ mod other;
 
 use self::{
   anthropic::anthropic_variants,
+  deepseek::deepseek_variants,
   gemini::gemini_variants,
   helpers::{ModelRegistryVariantContract, attachment},
   openai::openai_variants,
@@ -28,5 +30,6 @@ pub(crate) fn registry_variants() -> Vec<ModelRegistryVariantContract> {
   variants.extend(perplexity_variants());
   variants.extend(anthropic_variants(&image_attachment));
   variants.extend(morph_variants());
+  variants.extend(deepseek_variants());
   variants
 }
